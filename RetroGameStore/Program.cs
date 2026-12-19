@@ -26,16 +26,6 @@ builder.Services.AddSession(options =>
 builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
-var googleId = builder.Configuration["Authentication:Google:ClientId"];
-var googleSecret = builder.Configuration["Authentication:Google:ClientSecret"];
-if (!string.IsNullOrWhiteSpace(googleId) && !string.IsNullOrWhiteSpace(googleSecret))
-{
-    builder.Services.AddAuthentication().AddGoogle(options =>
-    {
-        options.ClientId = googleId;
-        options.ClientSecret = googleSecret;
-    });
-}
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
