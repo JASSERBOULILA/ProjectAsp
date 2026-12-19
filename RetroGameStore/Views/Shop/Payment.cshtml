@@ -1,0 +1,24 @@
+@{ ViewData["Title"] = "Payment"; }
+<a asp-action="Checkout" class="back-link">← Back to shipping</a>
+<div class="surface p-4 payment-panel mt-3">
+    <h1>Review and pay</h1>
+    <p>Confirm your order total before completing your purchase.</p>
+    <hr />
+    <div class="d-flex justify-content-between align-items-center"><strong>Order total (CAD)</strong><span class="price">$@(((double)ViewBag.Total).ToString("0.00"))</span></div>
+    @if (ViewBag.PaymentAvailable == true)
+    {
+        <form asp-action="ProcessPayment" method="post">
+            @if (ViewBag.StripeConfigured == true)
+            {
+                <p class="alert alert-info mt-4">Stripe test mode. Use test card details; no real money is charged.</p>
+                <button class="btn btn-primary w-100">Continue to Stripe test checkout</button>
+            }
+            else
+            {
+                <p class="alert alert-info mt-4">Classroom demo payment. No card details are required and no money will be charged.</p>
+                <button class="btn btn-primary w-100">Complete demo purchase</button>
+            }
+        </form>
+    }
+    else { <div class="alert alert-warning mt-4">Payment is not configured.</div> }
+</div>

@@ -1,0 +1,22 @@
+@model IEnumerable<RetroGameStore.Models.Category>
+@{ ViewData["Title"] = "Home"; }
+<section class="hero mb-5">
+    <div class="hero-copy">
+        <div class="eyebrow">THE CLASSICS ARE BACK</div>
+        <h1>Play it <span class="accent">again.</span></h1>
+        <p>Rediscover arcade legends, iconic platformers, puzzles and timeless adventures.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Shop" asp-action="Index">Explore the store</a>
+    </div>
+    <div class="hero-images" aria-label="Featured games">
+        <img src="~/img/product-uploads/88215a4f-3132-4cd2-842c-a1d2501a14fd.super-mario-bros.png" alt="Super Mario Bros." />
+        <img src="~/img/product-uploads/e6acd253-8367-48b3-a7bf-5263afaeb66e.legend-of-zelda.png" alt="The Legend of Zelda" />
+        <img src="~/img/product-uploads/db31de38-c813-4968-a053-6518d3e2c828.sonic-the-hedgehog.png" alt="Sonic the Hedgehog" />
+    </div>
+</section>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="mb-0">Find your next favourite</h2><a asp-controller="Shop" asp-action="Browse">All games →</a></div>
+<div class="row g-3">
+    @foreach (var item in Model.Take(3))
+    {
+        <div class="col-md-4"><a class="category-card" asp-controller="Shop" asp-action="Browse" asp-route-id="@item.Id"><span>@item.Name</span><span aria-hidden="true">→</span></a></div>
+    }
+</div>

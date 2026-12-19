@@ -1,0 +1,22 @@
+@model RetroGameStore.Models.Order
+@{ ViewData["Title"] = "Order #" + Model.OrderId; }
+<a asp-action="Index" class="back-link">← Order history</a>
+<div class="page-heading mt-3"><div><h1>Order #@Model.OrderId</h1><p>Placed @Model.OrderDate.ToString("MMMM d, yyyy")</p></div><span class="status">Completed</span></div>
+<div class="row g-4">
+    <div class="col-lg-8"><div class="surface p-4">
+        <h2 class="h5 mb-3">Order items</h2>
+        <div class="table-responsive"><table class="table align-middle">
+            <thead><tr><th>Game</th><th>Qty</th><th>Unit price</th><th>Subtotal</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.OrderDetails ?? new())
+            {
+                <tr><td>@item.Product?.Name</td><td>@item.Quantity</td><td>$@item.Price.ToString("0.00")</td><td>$@((item.Quantity * item.Price).ToString("0.00"))</td></tr>
+            }
+            </tbody>
+        </table></div>
+        <div class="d-flex align-items-center justify-content-between"><strong>Total (CAD)</strong><span class="price">$@Model.OrderTotal.ToString("0.00")</span></div>
+    </div></div>
+    <div class="col-lg-4"><div class="surface p-4"><h2 class="h5">Shipping information</h2><hr />
+        <p>@Model.FirstName @Model.LastName<br/>@Model.Address<br/>@Model.City, @Model.Province @Model.PostalCode</p><p>@Model.Phone<br/>@Model.CustomerId</p>
+    </div></div>
+</div>

@@ -1,0 +1,32 @@
+@model IEnumerable<RetroGameStore.Models.Product>
+@{ ViewData["Title"] = (string?)ViewBag.CategoryName ?? "All games"; }
+<a class="back-link" asp-action="Index">← All categories</a>
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p>@Model.Count() games found</p></div></div>
+<form asp-action="Browse" method="get" class="search-form mb-4">
+    <input type="hidden" name="id" value="@ViewBag.CategoryId" /><label for="search" class="visually-hidden">Search games</label>
+    <input name="search" id="search" class="form-control" value="@ViewBag.Search" placeholder="Search games..." /><button class="btn btn-outline-dark">Search</button>
+</form>
+@if (!Model.Any()) { <div class="empty-state">No matching games. <a asp-action="Browse">Browse all games</a>.</div> }
+<div class="row g-4">
+@foreach (var p in Model)
+{
+    <div class="col-sm-6 col-lg-4">
+        <article class="product-card h-100">
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@p.Id" class="product-art">
+                @if (!string.IsNullOrWhiteSpace(p.Photo)) { <img src="~/img/product-uploads/@p.Photo" alt="@p.Name" /> }
+                else { <span class="no-photo">RETRO GAMES</span> }
+            </a>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="product-category">@p.Category?.Name</div>
+                <h2 class="h5"><a asp-controller="Products" asp-action="Details" asp-route-id="@p.Id">@p.Name</a></h2>
+                <p class="price">@p.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-CA")) <small>CAD</small></p>
+                <form asp-action="AddToCart" method="post" class="mt-auto d-flex gap-2">
+                    <input type="hidden" name="ProductId" value="@p.Id"/>
+                    <input aria-label="Quantity of @p.Name" name="Quantity" class="form-control quantity" type="number" min="1" max="99" value="1" required />
+                    <button class="btn btn-primary flex-grow-1">Add to cart</button>
+                </form>
+            </div>
+        </article>
+    </div>
+}
+</div>

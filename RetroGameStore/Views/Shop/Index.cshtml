@@ -1,0 +1,12 @@
+@model IEnumerable<RetroGameStore.Models.Category>
+@{ ViewData["Title"] = "Shop"; }
+<div class="page-heading"><div><h1>Shop by category</h1><p>Explore our retro game collection.</p></div><a asp-action="Browse" class="btn btn-primary">View all games</a></div>
+<form asp-action="Browse" method="get" class="search-form mb-4">
+    <label for="search" class="visually-hidden">Search games</label><input id="search" name="search" class="form-control" placeholder="Search for a game..." /><button class="btn btn-outline-dark">Search</button>
+</form>
+<div class="row g-3">
+@foreach (var category in Model)
+{
+    <div class="col-sm-6 col-lg-4"><a class="category-card" asp-action="Browse" asp-route-id="@category.Id"><span>@category.Name</span><span aria-hidden="true">→</span></a></div>
+}
+</div>

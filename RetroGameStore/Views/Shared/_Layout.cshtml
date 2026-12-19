@@ -1,0 +1,54 @@
+@using System.Security.Claims
+@inject RetroGameStore.Data.ApplicationDbContext Database
+@{
+    var guestKey = Context.Session.GetString("CustomerId");
+    var userKey = User.Identity?.IsAuthenticated == true ? "user-" + User.FindFirst(ClaimTypes.NameIdentifier)?.Value : null;
+    var cartCount = Database.Carts.Where(c => c.CustomerId == userKey || c.CustomerId == guestKey).Sum(c => c.Quantity);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Retro Games Store</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="store-header">
+    <nav class="navbar navbar-expand-lg navbar-dark container py-3">
+        <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index" asp-area="">
+            <img src="~/img/retro-games-logo.svg" width="48" height="48" alt="" />
+            <span>RETRO<span class="accent">GAMES</span><small>VIDEO GAME STORE</small></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#storeNav" aria-controls="storeNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div id="storeNav" class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Shop" asp-action="Index">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Shop" asp-action="Cart">Cart <span class="cart-badge">@cartCount</span></a></li>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Orders" asp-action="Index">@(User.IsInRole("Administrator") ? "All orders" : "My orders")</a></li>
+                }
+                @if (User.IsInRole("Administrator"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Products" asp-action="Index">Products</a></li>
+                }
+            </ul>
+            <partial name="_LoginPartial" />
+        </div>
+    </nav>
+</header>
+<main class="container py-4 py-lg-5" role="main">
+    @if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+    @if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+    @RenderBody()
+</main>
+<footer class="store-footer"><div class="container d-flex justify-content-between flex-wrap gap-2">&copy; 2026 Retro Games Store <a asp-controller="Home" asp-action="Privacy" asp-area="">Privacy</a></div></footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

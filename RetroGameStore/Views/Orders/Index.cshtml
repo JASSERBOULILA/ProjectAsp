@@ -1,0 +1,20 @@
+@model IEnumerable<RetroGameStore.Models.Order>
+@{ ViewData["Title"] = User.IsInRole("Administrator") ? "All orders" : "My orders"; }
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p>@Model.Count() completed orders</p></div><a class="btn btn-outline-dark" asp-controller="Shop" asp-action="Browse">Shop games</a></div>
+@if (!Model.Any()) { <div class="empty-state">You have no completed orders yet.</div> }
+else
+{
+    <div class="surface table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Order</th><th>Date</th>@if (User.IsInRole("Administrator")){<th>Customer</th>}<th>Total (CAD)</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var order in Model)
+            {
+                <tr><td>#@order.OrderId</td><td>@order.OrderDate.ToString("MMM d, yyyy")</td>
+                @if (User.IsInRole("Administrator")){<td>@order.CustomerId</td>}
+                <td>$@order.OrderTotal.ToString("0.00")</td><td><span class="status">Completed</span></td><td><a asp-action="Details" asp-route-id="@order.OrderId" class="btn btn-outline-dark btn-sm">View receipt</a></td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

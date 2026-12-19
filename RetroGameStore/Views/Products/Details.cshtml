@@ -1,0 +1,21 @@
+@model RetroGameStore.Models.Product
+@{ ViewData["Title"] = Model.Name; }
+<a class="back-link" asp-controller="Shop" asp-action="Browse" asp-route-id="@Model.CategoryId">← Back to games</a>
+<div class="row g-4 align-items-center mt-1">
+    <div class="col-md-5"><div class="detail-art">
+    @if (!string.IsNullOrWhiteSpace(Model.Photo)) { <img src="~/img/product-uploads/@Model.Photo" alt="@Model.Name" /> }
+    else { <span class="no-photo">RETRO GAMES</span> }
+    </div></div>
+    <div class="col-md-7">
+        <div class="product-category">@Model.Category?.Name</div>
+        <h1>@Model.Name</h1>
+        <p class="price display-6">$@Model.Price.ToString("0.00") <small>CAD</small></p>
+        <p class="lead">@Model.Description</p>
+        <form asp-controller="Shop" asp-action="AddToCart" method="post" class="d-flex gap-2">
+            <input type="hidden" name="ProductId" value="@Model.Id"/>
+            <label for="qty" class="visually-hidden">Quantity</label><input id="qty" name="Quantity" type="number" min="1" max="99" value="1" required class="form-control quantity" />
+            <button class="btn btn-primary">Add to cart</button>
+        </form>
+        @if (User.IsInRole("Administrator")) { <a class="btn btn-outline-dark mt-3" asp-action="Edit" asp-route-id="@Model.Id">Edit game</a> }
+    </div>
+</div>
